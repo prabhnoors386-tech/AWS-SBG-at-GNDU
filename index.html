@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="themeColorMeta" content="#050508" />
+  <title>AWS Student Builder Group — GNDU Amritsar</title>
+  <meta name="description" content="Official hub for the AWS Student Builder Group at Guru Nanak Dev University, Amritsar Campus. Upcoming events, Meetup RSVPs, interactive AWS topic explorer, core team, and community links." />
+
+  <link rel="icon" type="image/png" href="assets/sbg-grid.png" />
+  <link rel="apple-touch-icon" href="assets/sbg-grid.png" />
+  <meta property="og:title" content="AWS Student Builder Group — GNDU Amritsar" />
+  <meta property="og:description" content="Student-led cloud, AI, and security community at Guru Nanak Dev University, Amritsar." />
+  <meta property="og:image" content="assets/sbg-grid.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Restore theme & prep first-visit cached intro before paint -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("aws-sbg-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && !localStorage.getItem("aws-sbg-intro-seen")) {
+          document.documentElement.classList.add("intro-pending");
+        }
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- Dynamic Responsive Navbar (Full -> Compact SBG -> Logo-Only on Mobile) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="AWS Student Builder Group × GNDU Home">
+        <span class="sbg-banner-lockup">
+          <svg class="nav-aws-logo" viewBox="0 0 64 38" fill="none" aria-label="AWS logo">
+            <text x="32" y="19" text-anchor="middle" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6">aws</text>
+            <path d="M11 26.5 Q32 36.2 52.5 26.8" stroke="var(--orange)" stroke-width="3" stroke-linecap="round" />
+            <path d="M48.2 25.1 L54.2 26.4 L51.4 31.6" stroke="var(--orange)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="sbg-banner-pill">
+            <svg class="sbg-mosaic-svg" viewBox="0 0 25 25" aria-hidden="true">
+              <rect x="0" y="0" width="5" height="5" fill="#ff6200"/><rect x="5" y="0" width="5" height="5" fill="#66e83d"/><rect x="10" y="0" width="5" height="5" fill="#0088ff"/><rect x="15" y="0" width="5" height="5" fill="#a652ff"/><rect x="20" y="0" width="5" height="5" fill="#ff3e8d"/>
+              <rect x="0" y="5" width="5" height="5" fill="#d94800"/><rect x="5" y="5" width="5" height="5" fill="#1e8e2b"/><rect x="10" y="5" width="5" height="5" fill="#005fcc"/><rect x="15" y="5" width="5" height="5" fill="#6e22cc"/><rect x="20" y="5" width="5" height="5" fill="#c81d68"/>
+              <rect x="0" y="10" width="5" height="5" fill="#ff7a1a"/><rect x="5" y="10" width="5" height="5" fill="#4cd936"/><rect x="10" y="10" width="5" height="5" fill="#26a0ff"/><rect x="15" y="10" width="5" height="5" fill="#b870ff"/><rect x="20" y="10" width="5" height="5" fill="#ff5ea0"/>
+              <rect x="0" y="15" width="5" height="5" fill="#b83b00"/><rect x="5" y="15" width="5" height="5" fill="#22a830"/><rect x="10" y="15" width="5" height="5" fill="#0070e0"/><rect x="15" y="15" width="5" height="5" fill="#8a36eb"/><rect x="20" y="15" width="5" height="5" fill="#d62872"/>
+              <rect x="0" y="20" width="5" height="5" fill="#ff6200"/><rect x="5" y="20" width="5" height="5" fill="#66e83d"/><rect x="10" y="20" width="5" height="5" fill="#00a3ff"/><rect x="15" y="20" width="5" height="5" fill="#9d4edd"/><rect x="20" y="20" width="5" height="5" fill="#ff3e8d"/>
+            </svg>
+            <span class="sbg-banner-label sbg-label-full">Student Builder Groups</span>
+            <span class="sbg-banner-label sbg-label-short">SBG</span>
+          </span>
+        </span>
+        <span class="brand-x" aria-hidden="true">×</span>
+        <img
+          class="site-logo-gndu"
+          src="assets/gndu-emblem-transparent.png"
+          alt="Guru Nanak Dev University crest"
+          onerror="this.src='assets/gndu-emblem.png'"
+        />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#events">Events</a>
+        <a href="#links">Links</a>
+        <a href="#about">About &amp; Courses</a>
+        <a href="#team">Core Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch Light / Dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="theme-label" id="themeLabel">Light</span>
+        </button>
+
+        <button class="btn" id="shareBtn" type="button" aria-label="Share page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span class="share-label">Share</span>
+        </button>
+
+        <a
+          class="btn btn-primary nav-join-btn"
+          href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="join-full">Join Meetup ↗</span>
+          <span class="join-short">Meetup ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="color-bar" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main id="top" class="container">
+
+    <!-- Hero Split Section -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy glass drop-target">
+          <div>
+            <a href="#global-network" class="kicker">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Active Chapter · Part of 2,300+ AWS SBGs
+            </a>
+
+            <h1 class="hero-title">
+              Build the cloud.<br />
+              Right from <span class="accent">GNDU.</span>
+            </h1>
+
+            <p class="hero-lead">
+              Official hub for the AWS Student Builder Group at Guru Nanak Dev University, Amritsar Campus — hands-on cloud, AI, and security workshops, campus meetups, free learning paths, and verified community links in one place.
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/events/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Check Upcoming Events →
+              </a>
+              <button class="btn btn-lg btn-globe" type="button" data-launch-globe>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                Global → GNDU Map
+              </button>
+              <a class="btn btn-lg" href="#links">
+                Official Links
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="Chapter highlights">
+            <button type="button" class="stat-link stat-btn" data-launch-globe title="Launch Interactive 3D Earth → GNDU Map">
+              <div class="stat-num">2,300+</div>
+              <div class="stat-label">Global Map ↗</div>
+            </button>
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Student-Led</div>
+            </div>
+            <div>
+              <div class="stat-num">Free</div>
+              <div class="stat-label">Campus Sessions</div>
+            </div>
+            <div>
+              <div class="stat-num">GNDU</div>
+              <div class="stat-label">Amritsar Campus</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stack: Terminal + GNDU Campus + Chapter Lead -->
+        <aside class="hero-side drop-target" aria-label="Campus and Leadership">
+          <div class="terminal-card glass">
+            <div class="terminal-bar">
+              <button class="term-morph-btn" id="termMorphBtn" type="button" title="Click to morph" aria-label="Animated dots morphing into cloud outline and AWS logo">
+                <svg class="term-morph-svg" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+                  <path
+                    id="cloudPath"
+                    d="M 15 20 H 37 C 41.5 20 44.5 17.2 44.5 13.6 C 44.5 10.2 41.9 7.6 38.4 7.4 C 37 3.9 33.4 2 29.2 2 C 24.3 2 20.3 5.4 19.6 9.9 C 19 9.7 18.4 9.6 17.7 9.6 C 14 9.6 11 12.2 11 15.6 C 11 18.2 12.7 20 15 20 Z"
+                    stroke="var(--cloud-stroke)"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="rgba(0, 136, 255, 0.14)"
+                    fill-opacity="0"
+                    opacity="0"
+                  />
+                  <g id="awsGroup" class="morph-aws-group">
+                    <text id="awsA" class="morph-letter" x="12" y="10.5">a</text>
+                    <text id="awsW" class="morph-letter" x="26" y="10.5">w</text>
+                    <text id="awsS" class="morph-letter" x="40" y="10.5">s</text>
+                    <path id="awsSmile" d="M 8 17.2 Q 26 23.2 43.5 17.4" stroke="var(--orange)" stroke-width="1.9" stroke-linecap="round" opacity="0" />
+                    <path id="awsArrow" d="M 40.8 16.2 L 44.5 17.1 L 42.9 20.3" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+                  </g>
+                  <circle id="dot0" cx="12" cy="13" r="3.6" fill="#ff3e8d" />
+                  <circle id="dot1" cx="26" cy="13" r="3.6" fill="#ff6200" />
+                  <circle id="dot2" cx="40" cy="13" r="3.6" fill="#66e83d" />
+                </svg>
+              </button>
+
+              <span id="terminalLabel">aws-sbg // awssbggndu.dpdns.org</span>
+              <span class="term-collab">AWS <span class="x-accent">×</span> GNDU</span>
+            </div>
+            <div class="terminal-body">
+              <pre class="ascii-art" aria-label="AWS SBG at GNDU">  ___   __        __  ____      ____   ____    ____ 
+ / _ \  \ \      / / / ___|    / ___| | __ )  / ___|
+/ /_\ \  \ \ /\ / /  \___ \    \___ \ |  _ \ | |  _ 
+|  _  |   \ V  V /    ___) |    ___) || |_) || |_| |
+|_| |_|    \_/\_/    |____/    |____/ |____/  \____|
+
+             _       ____   _   _  ____   _   _ 
+      __ _  | |_    / ___| | \ | ||  _ \ | | | |
+     / _` | | __|  | |  _  |  \| || | | || | | |
+    | (_| | | |_   | |_| | | |\  || |_| || |_| |
+     \__,_|  \__|   \____| |_| \_||____/  \___/ </pre>
+            </div>
+          </div>
+
+          <div class="entity-card glass">
+            <div class="entity-top">
+              <div class="entity-logo">
+                <img src="assets/gndu-emblem-transparent.png" alt="Guru Nanak Dev University official seal" onerror="this.src='assets/gndu-emblem.png'" />
+              </div>
+              <div>
+                <div class="entity-label">Host Campus</div>
+                <div class="entity-title">Guru Nanak Dev University</div>
+                <div class="entity-sub">Main Campus · Grand Trunk Rd, Amritsar</div>
+              </div>
+            </div>
+            <div class="quick-links">
+              <a class="btn btn-sm" href="https://www.gndu.ac.in/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+              <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Guru+Nanak+Dev+University+Amritsar" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+              <a class="btn btn-sm" href="https://en.wikipedia.org/wiki/Guru_Nanak_Dev_University" target="_blank" rel="noopener noreferrer">About GNDU ↗</a>
+            </div>
+          </div>
+
+          <div class="entity-card glass">
+            <div class="entity-top">
+              <div class="lead-avatar" id="leadAvatar">
+                <span class="lead-monogram" aria-hidden="true">PS</span>
+              </div>
+              <div>
+                <div class="entity-label">Chapter Lead</div>
+                <div class="entity-title">Prabhnoor Singh</div>
+                <div class="entity-sub">AWS Student Builder Group Leader · GNDU</div>
+              </div>
+            </div>
+            <div class="quick-links">
+              <a class="btn btn-sm" href="https://www.linkedin.com/in/prabhnoor-singh-723323278" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="btn btn-sm" href="https://github.com/prabhnoors386-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-sm" href="#team">Core Team ↓</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 // Events Hub -->
+    <section id="events" class="section drop-target">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 // Events</div>
+          <h2 class="section-title">Upcoming Meetups &amp; Sessions</h2>
+        </div>
+        <div class="section-note" id="eventsSyncNote">Live schedule on Meetup</div>
+      </div>
+
+      <div class="events-grid">
+        <article class="event-hub glass">
+          <div>
+            <div class="event-tag" id="eventBadge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              LIVE SCHEDULE · MEETUP HUB
+            </div>
+            <h3 class="event-title" id="eventHeading">Check Our Latest Events</h3>
+            <p class="event-desc" id="eventIntro">
+              All upcoming workshops, cloud challenges, and in-person campus sessions are published and managed directly on our official Meetup page. Join once to get notified whenever a new session drops.
+            </p>
+          </div>
+
+          <div id="liveEventsContainer" class="format-list" aria-label="Session formats">
+            <div class="format-row">
+              <span class="format-label">Hands-On Labs</span>
+              <span>Build live AWS architectures, AI workflows, and real projects with peers</span>
+            </div>
+            <div class="format-row">
+              <span class="format-label">Cloud Challenges</span>
+              <span>Interactive quizzes, team showdowns, and beginner-friendly cloud games</span>
+            </div>
+            <div class="format-row">
+              <span class="format-label">Campus Meetups</span>
+              <span>In-person sessions, speaker talks, and networking around GNDU Amritsar</span>
+            </div>
+            <div class="format-row">
+              <span class="format-label">Open to 18+</span>
+              <span>Beginner-friendly — no prior AWS experience required to start building</span>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a class="btn btn-primary" href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/events/" target="_blank" rel="noopener noreferrer">
+              View Upcoming Events ↗
+            </a>
+            <a class="btn" href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/events/?type=past" target="_blank" rel="noopener noreferrer">
+              Past Sessions ↗
+            </a>
+          </div>
+        </article>
+
+        <div class="events-side">
+          <div class="side-card glass">
+            <div>
+              <div class="side-card-head">
+                <span class="pill green">Community Gallery</span>
+                <span class="meta-mono">GNDU Campus</span>
+              </div>
+              <h3 class="side-title">Past Sessions &amp; Photos</h3>
+              <p class="side-desc">
+                Browse recaps, event photos, and community discussions from our campus meetups and sessions on Meetup and Instagram.
+              </p>
+            </div>
+            <div class="event-actions side-actions">
+              <a class="btn" href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/photos/" target="_blank" rel="noopener noreferrer">
+                Meetup Photos ↗
+              </a>
+              <a class="btn" href="https://www.instagram.com/aws_sbg_at_gndu_main_campus/" target="_blank" rel="noopener noreferrer">
+                Instagram ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="side-card glass" id="contact">
+            <div>
+              <div class="side-card-head">
+                <span class="pill amber" id="contactPill">No Official Email Yet</span>
+                <span class="meta-mono" id="contactMeta">Direct to Lead</span>
+              </div>
+              <h3 class="side-title">Collaborate or Reach Out</h3>
+              <p class="side-desc" id="contactDesc">
+                We don't have an official chapter email active yet. For speaking slots, collaborations, or event queries, DM the Chapter Lead directly.
+              </p>
+              <div class="status-note" id="contactStatusBox">
+                Status: Official chapter inbox coming soon — message Prabhnoor Singh on LinkedIn, Instagram, or Meetup in the meantime.
+              </div>
+            </div>
+            <div class="event-actions" id="contactActions">
+              <a class="btn btn-primary" href="https://www.linkedin.com/in/prabhnoor-singh-723323278" target="_blank" rel="noopener noreferrer">
+                DM Lead on LinkedIn ↗
+              </a>
+              <a class="btn" href="https://www.instagram.com/aws_sbg_at_gndu_main_campus/" target="_blank" rel="noopener noreferrer">
+                DM on Instagram ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // Official Links Grid -->
+    <section id="links" class="section drop-target">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 // Directory</div>
+          <h2 class="section-title">Official Community Links</h2>
+        </div>
+        <div class="section-note">4 verified channels</div>
+      </div>
+
+      <div class="links-grid">
+        <a class="link-card glass pink" href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/" target="_blank" rel="noopener noreferrer">
+          <div class="link-top">
+            <div class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <div class="link-title">Meetup — Events &amp; RSVPs</div>
+            <div class="link-desc">Join the chapter to RSVP for workshops, challenges, and browse past event photos.</div>
+            <div class="link-url">meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus</div>
+          </div>
+        </a>
+
+        <a class="link-card glass orange" href="https://builder.aws.com/community/student-builder-groups#directory" target="_blank" rel="noopener noreferrer">
+          <div class="link-top">
+            <div class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <div class="link-title">AWS Builder Center Directory</div>
+            <div class="link-desc">Explore the global Student Builder Groups directory and verify official campus chapters.</div>
+            <div class="link-url">builder.aws.com/community/student-builder-groups#directory</div>
+          </div>
+        </a>
+
+        <a class="link-card glass purple" href="https://www.instagram.com/aws_sbg_at_gndu_main_campus/" target="_blank" rel="noopener noreferrer">
+          <div class="link-top">
+            <div class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <div class="link-title">Instagram</div>
+            <div class="link-desc">Posters, session reels, event reminders, and campus community highlights.</div>
+            <div class="link-url">instagram.com/aws_sbg_at_gndu_main_campus</div>
+          </div>
+        </a>
+
+        <a class="link-card glass blue" href="https://www.linkedin.com/company/aws-sbg-gndu/" target="_blank" rel="noopener noreferrer">
+          <div class="link-top">
+            <div class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <div class="link-title">LinkedIn</div>
+            <div class="link-desc">Official chapter page for announcements, speaker recaps, and partner updates.</div>
+            <div class="link-url">linkedin.com/company/aws-sbg-gndu</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 03 // About + AWS Services & Free Courses Explorer -->
+    <section id="about" class="section drop-target">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 // Overview &amp; Learning Hub</div>
+          <h2 class="section-title">About the Chapter</h2>
+        </div>
+        <div class="section-note">Led by Prabhnoor Singh</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy glass">
+          <div class="about-paragraphs">
+            <p>
+              AWS Student Builder Group at Guru Nanak Dev University — Amritsar Campus is a student-led, student-driven community focused on learning the cloud through AWS technologies.
+            </p>
+            <p>
+              We help students gain practical, hands-on project experience across cloud computing, security, AI, business analytics, and business transformation — building technical and career-ready skills together on campus. Open to learners aged 18+ enrolled at GNDU.
+            </p>
+            <p>
+              Spin through AWS services on the right or switch to the <strong>Free Courses</strong> tab to start official zero-cost AWS learning paths right away.
+            </p>
+          </div>
+          <p class="about-loc">
+            LOCATION: Grand Trunk Rd, Guru Nanak Dev University, Amritsar, Punjab 143005, India
+          </p>
+        </div>
+
+        <div class="tracks-panel glass">
+          <div class="explorer-tabs" role="tablist" aria-label="Explorer view">
+            <button class="tab-btn active" id="tabServices" type="button" role="tab" aria-selected="true">
+              AWS Services
+            </button>
+            <button class="tab-btn" id="tabCourses" type="button" role="tab" aria-selected="false">
+              Free Courses
+            </button>
+          </div>
+
+          <div id="panelServices" class="explorer-panel">
+            <div class="roller-head">
+              <div>
+                <div class="roller-kicker" id="topicCountLabel">AWS &amp; Cloud Explorer</div>
+                <div class="roller-hint">Drag or scroll to spin · Click any topic to read</div>
+              </div>
+              <button class="btn btn-sm" id="rollerToggleBtn" type="button" aria-pressed="false">
+                Pause
+              </button>
+            </div>
+
+            <div class="roller-viewport" id="rollerViewport" tabindex="0" aria-label="Interactive AWS and Cloud topics roller. Scroll or drag to spin, click any item to read.">
+              <div class="roller-track" id="rollerTrack"></div>
+            </div>
+          </div>
+
+          <div id="panelCourses" class="explorer-panel" hidden>
+            <div class="roller-head">
+              <div>
+                <div class="roller-kicker">Official Free AWS Learning</div>
+                <div class="roller-hint">Zero-cost paths for GNDU student builders</div>
+              </div>
+            </div>
+            <div class="courses-list" id="coursesList"></div>
+          </div>
+
+          <div class="meta-mono">
+            AWS Student Builder Groups (formerly AWS Cloud Clubs) · Campus Chapter
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // Core Team Section (5 Core Builders from team.js, excluding Chapter Lead) -->
+    <section id="team" class="section drop-target">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 // People Behind the Chapter</div>
+          <h2 class="section-title">Core Team</h2>
+        </div>
+        <div class="section-note" id="teamCountNote">5 Core Builders · GNDU</div>
+      </div>
+
+      <div class="team-grid" id="teamGrid"></div>
+
+      <!-- Controlled manually via config.js (recruitmentOpen: true + recruitmentUrl) -->
+      <div class="recruit-banner glass" id="recruitBanner" hidden>
+        <div>
+          <div class="entity-label">Applications Open</div>
+          <div class="entity-title" id="recruitTitle">Core Team Registration Open</div>
+          <div class="entity-sub" id="recruitNote"></div>
+        </div>
+        <a class="btn btn-primary" id="recruitLink" href="#" target="_blank" rel="noopener noreferrer">
+          Register Now ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4-Column Frosted Glass Footer + Scroll/Push-to-Spin 3D Brushed Chrome Nameplate -->
+  <footer class="footer drop-target" id="global-network">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div
+            class="nameplate"
+            id="footerNameplate"
+            role="button"
+            tabindex="0"
+            title="Scroll, drag, or click to spin chrome nameplate"
+            aria-label="AWS Student Builder Group at Guru Nanak Dev University interactive chrome nameplate"
+          >
+            <div class="nameplate-inner" id="nameplateInner">
+              <!-- Front Chrome Face: AWS + 5x5 Student Builder Groups + GNDU -->
+              <div class="nameplate-face nameplate-chrome nameplate-front">
+                <svg class="plate-aws-logo" viewBox="0 0 64 38" fill="none" aria-hidden="true">
+                  <text x="32" y="19" text-anchor="middle" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6">aws</text>
+                  <path d="M11 26.5 Q32 36.2 52.5 26.8" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M48.2 25.1 L54.2 26.4 L51.4 31.6" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <span class="plate-sbg-pill">
+                  <svg class="sbg-mosaic-svg plate-mosaic" viewBox="0 0 25 25" aria-hidden="true">
+                    <rect x="0" y="0" width="5" height="5" fill="#ff6200"/><rect x="5" y="0" width="5" height="5" fill="#66e83d"/><rect x="10" y="0" width="5" height="5" fill="#0088ff"/><rect x="15" y="0" width="5" height="5" fill="#a652ff"/><rect x="20" y="0" width="5" height="5" fill="#ff3e8d"/>
+                    <rect x="0" y="5" width="5" height="5" fill="#d94800"/><rect x="5" y="5" width="5" height="5" fill="#1e8e2b"/><rect x="10" y="5" width="5" height="5" fill="#005fcc"/><rect x="15" y="5" width="5" height="5" fill="#6e22cc"/><rect x="20" y="5" width="5" height="5" fill="#c81d68"/>
+                    <rect x="0" y="10" width="5" height="5" fill="#ff7a1a"/><rect x="5" y="10" width="5" height="5" fill="#4cd936"/><rect x="10" y="10" width="5" height="5" fill="#26a0ff"/><rect x="15" y="10" width="5" height="5" fill="#b870ff"/><rect x="20" y="10" width="5" height="5" fill="#ff5ea0"/>
+                    <rect x="0" y="15" width="5" height="5" fill="#b83b00"/><rect x="5" y="15" width="5" height="5" fill="#22a830"/><rect x="10" y="15" width="5" height="5" fill="#0070e0"/><rect x="15" y="15" width="5" height="5" fill="#8a36eb"/><rect x="20" y="15" width="5" height="5" fill="#d62872"/>
+                    <rect x="0" y="20" width="5" height="5" fill="#ff6200"/><rect x="5" y="20" width="5" height="5" fill="#66e83d"/><rect x="10" y="20" width="5" height="5" fill="#00a3ff"/><rect x="15" y="20" width="5" height="5" fill="#9d4edd"/><rect x="20" y="20" width="5" height="5" fill="#ff3e8d"/>
+                  </svg>
+                  <span class="plate-sbg-text">Student Builder Groups</span>
+                </span>
+
+                <span class="plate-x" aria-hidden="true">×</span>
+                <img class="footer-gndu-mark" src="assets/gndu-emblem-transparent.png" alt="GNDU crest" onerror="this.src='assets/gndu-emblem.png'" />
+              </div>
+
+              <!-- Back Chrome Face: Full Engraved Title -->
+              <div class="nameplate-face nameplate-chrome nameplate-back">
+                <span class="chrome-line-1">Amazon Web Services</span>
+                <span class="chrome-line-2">SBG at Guru Nanak Dev University</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plate-hint">Scroll or drag nameplate to spin</div>
+
+          <p class="footer-mission">
+            Student-led AWS cloud, AI, and security community at Guru Nanak Dev University, Amritsar Campus. Part of 2,300+ AWS Student Builder Groups worldwide.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Community</div>
+          <ul class="footer-list">
+            <li><a href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/events/" target="_blank" rel="noopener noreferrer">Upcoming Events ↗</a></li>
+            <li><a href="https://www.meetup.com/aws-sbg-at-guru-nanak-dev-university-amritsar-campus/photos/" target="_blank" rel="noopener noreferrer">Meetup Photos ↗</a></li>
+            <li><a href="https://www.instagram.com/aws_sbg_at_gndu_main_campus/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href="https://www.linkedin.com/company/aws-sbg-gndu/" target="_blank" rel="noopener noreferrer">LinkedIn Page ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Global AWS Network</div>
+          <ul class="footer-list">
+            <li><a href="https://builder.aws.com/community/student-builder-groups#directory" target="_blank" rel="noopener noreferrer">AWS SBG Directory (2,300+) ↗</a></li>
+            <li><a href="https://awsglobe.com/?tab=cloud-clubs&view=orbit" target="_blank" rel="noopener noreferrer">AWS Globe (3D Map) ↗</a></li>
+            <li><a href="https://builder.aws.com/" target="_blank" rel="noopener noreferrer">AWS Builder Center ↗</a></li>
+            <li><a href="https://aws.amazon.com/events/" target="_blank" rel="noopener noreferrer">Global AWS Events ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Campus &amp; Lead</div>
+          <ul class="footer-list" id="footerContactList">
+            <li><a href="https://www.gndu.ac.in/" target="_blank" rel="noopener noreferrer">GNDU Official Website ↗</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Guru+Nanak+Dev+University+Amritsar" target="_blank" rel="noopener noreferrer">GNDU on Google Maps ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/prabhnoor-singh-723323278" target="_blank" rel="noopener noreferrer">Prabhnoor Singh · LinkedIn ↗</a></li>
+            <li><a href="https://github.com/prabhnoors386-tech" target="_blank" rel="noopener noreferrer">Prabhnoor Singh · GitHub ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Student-led community chapter at GNDU Amritsar. Not an official Amazon Web Services website.</span>
+        <a href="#top" class="back-top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive 3D Shaded Earth -> Clickable GNDU Pin -> B&W Crest ASCII Morph -->
+  <div class="globe-overlay" id="globeOverlay" hidden role="dialog" aria-modal="true" aria-label="Global AWS Network to GNDU Amritsar interactive 3D Earth">
+    <canvas id="globeCanvas" class="globe-canvas"></canvas>
+
+    <div class="globe-hud-top">
+      <div class="globe-coords" id="globeStageBadge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="globeStageText">GLOBAL AWS NETWORK · 2,300+ STUDENT BUILDER GROUPS</span>
+      </div>
+      <div class="globe-controls">
+        <button class="btn btn-sm" id="globeExploreBtn" type="button">Explore Globe</button>
+        <button class="btn btn-sm" id="globeReplayBtn" type="button">Replay ↺</button>
+        <button class="btn btn-primary btn-sm" id="globeCloseBtn" type="button">Enter Hub ↓</button>
+      </div>
+    </div>
+
+    <!-- GNDU Crest Card (pops when clicking pin, grows into B&W ASCII watermark on hub entry) -->
+    <div class="globe-reveal" id="globeReveal" aria-live="polite">
+      <div class="globe-reveal-crest">
+        <img
+          src="assets/gndu-emblem-transparent.png"
+          alt="Guru Nanak Dev University Crest"
+          onerror="this.src='assets/gndu-emblem.png'"
+        />
+        <span class="globe-shine" aria-hidden="true"></span>
+      </div>
+      <div class="globe-reveal-tag">31.6340° N, 74.8240° E · PUNJAB, INDIA</div>
+      <h2 class="globe-reveal-title">Guru Nanak Dev University</h2>
+      <p class="globe-reveal-sub">AWS Student Builder Group · Amritsar Campus</p>
+    </div>
+
+    <div class="globe-hud-bottom">
+      <div class="globe-progress"><span id="globeProgressBar"></span></div>
+      <div class="globe-caption" id="globeCaption">Click the glowing GNDU pin for crest · Click anywhere else to hide · Drag to spin Earth</div>
+    </div>
+  </div>
+
+  <!-- Click-to-Read Frosted Glass Topic Modal -->
+  <div class="modal-backdrop" id="topicModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card glass">
+      <div class="modal-top">
+        <div class="modal-badges">
+          <span class="pill" id="modalCategory">Category</span>
+          <span class="pill green" id="modalLevel">Beginner</span>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close topic reader">✕</button>
+      </div>
+
+      <h3 class="modal-title" id="modalTitle">Service Name</h3>
+      <p class="modal-subtitle" id="modalSubtitle">Short tagline</p>
+
+      <div class="modal-section">
+        <div class="modal-label">What it is</div>
+        <p class="modal-body" id="modalSummary"></p>
+      </div>
+
+      <div class="modal-section modal-build-box">
+        <div class="modal-label">What you can build</div>
+        <p class="modal-body" id="modalBuild"></p>
+      </div>
+
+      <div class="modal-tags" id="modalTags"></div>
+
+      <div class="modal-footer">
+        <div class="modal-nav">
+          <button class="btn btn-sm" id="modalPrevBtn" type="button">← Prev</button>
+          <button class="btn btn-sm" id="modalNextBtn" type="button">Next →</button>
+        </div>
+        <a class="btn btn-primary btn-sm" id="modalDocsLink" href="#" target="_blank" rel="noopener noreferrer">
+          Official AWS Docs ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+  <script src="config.js"></script>
+  <script src="team.js"></script>
+  <script src="topics.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
